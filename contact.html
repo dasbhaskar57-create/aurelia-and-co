@@ -203,9 +203,19 @@
         successBanner.classList.add('visible');
         form.reset();
 
+        const leadEventId = window.AureliaCart
+          ? window.AureliaCart.trackMetaEvent('Lead', {
+              content_name: preferredStyle,
+              content_category: 'styling_consultation',
+              currency: 'INR',
+              value: 0
+            })
+          : 'lead_' + Date.now();
+
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'generate_lead',
+          event_id: leadEventId,
           lead_type: 'styling_consultation',
           preferred_style: preferredStyle
         });

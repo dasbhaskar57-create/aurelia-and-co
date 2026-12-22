@@ -43,6 +43,20 @@
     }, 2800);
   }
 
+  function generateEventId(prefix) {
+    const cleanPrefix = (prefix || 'evt').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const randomPart = Math.random().toString(36).slice(2, 10);
+    return `${cleanPrefix}_${Date.now()}_${randomPart}`;
+  }
+
+  function trackMetaEvent(eventName, params, eventId) {
+    const eid = eventId || generateEventId(eventName);
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', eventName, params || {}, { eventID: eid });
+    }
+    return eid;
+  }
+
   function addToCart(product, variant, quantity) {
     const qty = quantity || 1;
     const selectedVariant = variant || (product.options && product.options[0]) || 'Standard';
@@ -68,12 +82,31 @@
     saveCart(cart);
     showToast(`${product.name} (${selectedVariant}) added to bag.`);
 
+    const eventValue = Number(product.price) * qty;
+    const eventId = trackMetaEvent('AddToCart', {
+      content_ids: [String(product.id)],
+      content_name: product.name,
+      content_category: product.categoryLabel || product.category || 'Collection',
+      content_type: 'product',
+      contents: [
+        {
+          id: String(product.id),
+          quantity: qty,
+          item_price: Number(product.price)
+        }
+      ],
+      num_items: qty,
+      value: eventValue,
+      currency: 'INR'
+    });
+
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: 'add_to_cart',
+      event_id: eventId,
       ecommerce: {
         currency: 'INR',
-        value: Number(product.price) * qty,
+        value: eventValue,
         items: [
           {
             item_id: String(product.id),
@@ -178,9 +211,16 @@
         'Thank you for subscribing. Welcome to the Aurelia & Co. Private List.';
       newsletterInput.value = '';
 
+      const eventId = trackMetaEvent('Subscribe', {
+        currency: 'INR',
+        value: 0,
+        predicted_ltv: 0
+      });
+
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'newsletter_signup',
+        event_id: eventId,
         email_domain: email.split('@')[1] || ''
       });
     }
@@ -203,7 +243,9 @@
     saveLastOrder,
     getLastOrder,
     bindQuickAddButtons,
-    showToast
+    showToast,
+    generateEventId,
+    trackMetaEvent
   };
 
   document.addEventListener('DOMContentLoaded', initSharedUI);

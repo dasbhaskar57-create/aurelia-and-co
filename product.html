@@ -196,9 +196,21 @@
         }
       });
 
+      const viewEventId = window.AureliaCart
+        ? window.AureliaCart.trackMetaEvent('ViewContent', {
+            content_ids: [String(product.id)],
+            content_name: product.name,
+            content_category: product.categoryLabel,
+            content_type: 'product',
+            value: Number(product.price),
+            currency: 'INR'
+          })
+        : 'viewcontent_' + Date.now();
+
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'view_item',
+        event_id: viewEventId,
         ecommerce: {
           currency: 'INR',
           value: product.price,
