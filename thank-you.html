@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed | Aurelia &amp; Co.</title>
+  <meta name="description" content="Thank you for your Aurelia &amp; Co. order. View your order confirmation and summary." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <!-- TRACKING SCRIPTS HERE -->
+</head>
+<body>
+  <!-- TRACKING SCRIPTS HERE -->
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Aurelia <span>&amp;</span> Co.</a>
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li>
+            <a href="cart.html" class="nav-link cart-link">
+              Cart <span class="cart-badge" id="cart-count">0</span>
+            </a>
+          </li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="confirmation-wrap" aria-label="Order confirmation">
+        <div class="confirmation-header">
+          <span class="eyebrow">Atelier Receipt</span>
+          <h1>Order Confirmed!</h1>
+          <p id="confirmation-greeting" style="color: var(--text-secondary);">
+            Thank you for choosing Aurelia &amp; Co. Your pieces are being prepared for insured dispatch.
+          </p>
+        </div>
+
+        <div class="order-meta-grid">
+          <div>
+            <div class="meta-label">Order ID</div>
+            <div class="meta-value" id="order-id">AUR-000000</div>
+          </div>
+          <div>
+            <div class="meta-label">Total Amount Paid</div>
+            <div class="meta-value" id="order-total-paid-top" data-order-total="0">₹0</div>
+          </div>
+        </div>
+
+        <h2 style="font-size: 1.4rem; margin-bottom: 12px;">Purchased Items</h2>
+        <ul class="purchased-items-list" id="purchased-items-list"></ul>
+
+        <div class="total-paid-banner">
+          <span>Total Amount Paid</span>
+          <span id="order-total-paid" data-order-total="0">₹0</span>
+        </div>
+
+        <div style="margin-top: 32px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <a href="shop.html" class="btn btn-primary">Continue Exploring</a>
+          <a href="contact.html" class="btn btn-outline">Book Styling Session</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Aurelia &amp; Co.</div>
+          <p class="footer-text">
+            A modern luxury house dedicated to architectural horology and timeless ready-to-wear silhouettes.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Collection</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li><a href="contact.html">Styling Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">The Private List</div>
+          <p class="footer-text">Receive private previews of limited timepiece editions and seasonal lookbooks.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input
+              type="email"
+              id="newsletter-email"
+              class="newsletter-input"
+              placeholder="Enter your email address"
+              aria-label="Email address for newsletter"
+              required
+            />
+            <button type="submit" id="btn-newsletter-submit" class="btn btn-gold btn-sm">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" id="newsletter-confirmation" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aurelia &amp; Co. All rights reserved.</span>
+        <span>Geneva · Milan · Mumbai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      document.addEventListener('DOMContentLoaded', function () {
+        const storedOrder = window.AureliaCart ? window.AureliaCart.getLastOrder() : null;
+        const order = storedOrder || {
+          orderId: 'AUR-' + Math.floor(100000 + Math.random() * 900000),
+          orderTotal: 0,
+          items: []
+        };
+
+        document.getElementById('order-id').textContent = order.orderId;
+
+        if (order.customer && order.customer.fullName) {
+          document.getElementById(
+            'confirmation-greeting'
+          ).textContent = `Thank you, ${order.customer.fullName}. Your Aurelia & Co. pieces are being prepared for insured dispatch.`;
+        }
+
+        const formattedTotal = window.formatINR(order.orderTotal || 0);
+        const totalTopEl = document.getElementById('order-total-paid-top');
+        const totalBottomEl = document.getElementById('order-total-paid');
+
+        totalTopEl.textContent = formattedTotal;
+        totalTopEl.dataset.orderTotal = String(order.orderTotal || 0);
+        totalBottomEl.textContent = formattedTotal;
+        totalBottomEl.dataset.orderTotal = String(order.orderTotal || 0);
+
+        const listEl = document.getElementById('purchased-items-list');
+        if (!order.items || order.items.length === 0) {
+          listEl.innerHTML =
+            '<li class="purchased-item-row"><span>No recent items found in session.</span><span>—</span></li>';
+        } else {
+          listEl.innerHTML = order.items
+            .map((item) => {
+              const lineTotal = Number(item.price) * Number(item.quantity || 1);
+              return `
+                <li class="purchased-item-row">
+                  <span>${item.name} (${item.variant || 'Standard'}) &times; ${item.quantity}</span>
+                  <span>${window.formatINR(lineTotal)}</span>
+                </li>
+              `;
+            })
+            .join('');
+        }
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'purchase',
+          ecommerce: {
+            transaction_id: order.orderId,
+            currency: 'INR',
+            value: Number(order.orderTotal || 0),
+            items: (order.items || []).map((item) => ({
+              item_id: String(item.id),
+              item_name: item.name,
+              item_variant: item.variant || 'Standard',
+              price: Number(item.price),
+              quantity: Number(item.quantity || 1)
+            }))
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

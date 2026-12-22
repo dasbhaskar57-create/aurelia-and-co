@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Bag &amp; Checkout | Aurelia &amp; Co.</title>
+  <meta name="description" content="Review your selected Aurelia &amp; Co. timepieces and apparel and complete your order." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <!-- TRACKING SCRIPTS HERE -->
+</head>
+<body>
+  <!-- TRACKING SCRIPTS HERE -->
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Aurelia <span>&amp;</span> Co.</a>
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li>
+            <a href="cart.html" class="nav-link cart-link active">
+              Cart <span class="cart-badge" id="cart-count">0</span>
+            </a>
+          </li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Private Client Bag</span>
+        <h1>Your Selection &amp; Checkout</h1>
+        <p>Complimentary insured courier delivery across India on all Aurelia &amp; Co. orders.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cart-layout">
+        <!-- Cart Items & Totals -->
+        <section class="cart-panel" aria-label="Shopping cart items">
+          <h2 class="panel-heading">Bag Summary</h2>
+          <div id="cart-items-container"></div>
+
+          <div id="cart-totals-box">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="cart-subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Insured Atelier Shipping</span>
+              <span>Complimentary</span>
+            </div>
+            <div class="summary-total">
+              <span>Order Total</span>
+              <span id="cart-order-total">₹0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mock Checkout Form -->
+        <section class="checkout-panel" aria-label="Checkout form">
+          <h2 class="panel-heading">Client &amp; Shipping Details</h2>
+          <div id="checkout-error" class="error-banner" role="alert"></div>
+
+          <form id="checkout-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="checkout-name">Full Name</label>
+              <input type="text" id="checkout-name" name="fullName" class="form-control" placeholder="e.g. Aarav Mehta" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="checkout-email">Email Address</label>
+              <input type="email" id="checkout-email" name="email" class="form-control" placeholder="e.g. aarav@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="checkout-phone">Phone Number</label>
+              <input type="tel" id="checkout-phone" name="phone" class="form-control" placeholder="e.g. +91 98200 12345" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="checkout-address">Shipping Address</label>
+              <textarea id="checkout-address" name="address" class="form-control" placeholder="Street, Apartment, City, State, PIN Code" required></textarea>
+            </div>
+
+            <button type="submit" id="btn-complete-purchase" class="btn btn-primary" style="width: 100%; padding: 16px;">
+              Complete Purchase
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Aurelia &amp; Co.</div>
+          <p class="footer-text">
+            A modern luxury house dedicated to architectural horology and timeless ready-to-wear silhouettes.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Collection</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li><a href="contact.html">Styling Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">The Private List</div>
+          <p class="footer-text">Receive private previews of limited timepiece editions and seasonal lookbooks.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input
+              type="email"
+              id="newsletter-email"
+              class="newsletter-input"
+              placeholder="Enter your email address"
+              aria-label="Email address for newsletter"
+              required
+            />
+            <button type="submit" id="btn-newsletter-submit" class="btn btn-gold btn-sm">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" id="newsletter-confirmation" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aurelia &amp; Co. All rights reserved.</span>
+        <span>Geneva · Milan · Mumbai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      const itemsContainer = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const totalEl = document.getElementById('cart-order-total');
+      const totalsBox = document.getElementById('cart-totals-box');
+      const checkoutForm = document.getElementById('checkout-form');
+      const errorBanner = document.getElementById('checkout-error');
+
+      function renderCart() {
+        const cart = window.AureliaCart.getCart();
+
+        if (cart.length === 0) {
+          itemsContainer.innerHTML = `
+            <div class="empty-cart-box">
+              <p>Your Aurelia &amp; Co. bag is currently empty.</p>
+              <a href="shop.html" class="btn btn-outline">Explore the Collection</a>
+            </div>
+          `;
+          totalsBox.style.display = 'none';
+          return;
+        }
+
+        totalsBox.style.display = 'block';
+        let total = 0;
+
+        itemsContainer.innerHTML = cart
+          .map((item, idx) => {
+            const lineTotal = Number(item.price) * Number(item.quantity || 1);
+            total += lineTotal;
+            return `
+              <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}" class="cart-item-img" />
+                <div>
+                  <h3 class="cart-item-title">${item.name}</h3>
+                  <div class="cart-item-meta">${item.variant || 'Standard'} &middot; ${window.formatINR(item.price)} each</div>
+                  <div class="qty-controls">
+                    <button type="button" class="qty-btn" data-action="dec" data-index="${idx}" aria-label="Decrease quantity">&minus;</button>
+                    <span class="qty-value">${item.quantity}</span>
+                    <button type="button" class="qty-btn" data-action="inc" data-index="${idx}" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+                <div class="cart-item-right">
+                  <span class="cart-item-price">${window.formatINR(lineTotal)}</span>
+                  <button type="button" class="remove-btn" data-index="${idx}">Remove</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        subtotalEl.textContent = window.formatINR(total);
+        totalEl.textContent = window.formatINR(total);
+
+        itemsContainer.querySelectorAll('.qty-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const idx = Number(this.dataset.index);
+            const delta = this.dataset.action === 'inc' ? 1 : -1;
+            window.AureliaCart.updateItemQuantity(idx, delta);
+            renderCart();
+          });
+        });
+
+        itemsContainer.querySelectorAll('.remove-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const idx = Number(this.dataset.index);
+            window.AureliaCart.removeItem(idx);
+            renderCart();
+          });
+        });
+      }
+
+      checkoutForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorBanner.classList.remove('visible');
+
+        const cart = window.AureliaCart.getCart();
+        if (cart.length === 0) {
+          errorBanner.textContent = 'Your bag is empty. Please add an item before completing your purchase.';
+          errorBanner.classList.add('visible');
+          return;
+        }
+
+        const fullName = document.getElementById('checkout-name').value.trim();
+        const email = document.getElementById('checkout-email').value.trim();
+        const phone = document.getElementById('checkout-phone').value.trim();
+        const address = document.getElementById('checkout-address').value.trim();
+
+        if (!fullName || !email || !phone || !address) {
+          errorBanner.textContent = 'Please complete all shipping and contact fields to place your order.';
+          errorBanner.classList.add('visible');
+          return;
+        }
+
+        const orderTotal = cart.reduce(
+          (sum, item) => sum + Number(item.price) * Number(item.quantity || 1),
+          0
+        );
+        const orderId = 'AUR-' + Math.floor(100000 + Math.random() * 900000);
+
+        const orderRecord = {
+          orderId,
+          orderTotal,
+          currency: 'INR',
+          customer: { fullName, email, phone, address },
+          items: cart,
+          timestamp: new Date().toISOString()
+        };
+
+        window.AureliaCart.saveLastOrder(orderRecord);
+        window.AureliaCart.clearCart();
+        window.location.href = 'thank-you.html';
+      });
+
+      document.addEventListener('DOMContentLoaded', renderCart);
+    })();
+  </script>
+</body>
+</html>

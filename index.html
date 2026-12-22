@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia &amp; Co. | Minimalist Luxury Watches &amp; Ready-to-Wear</title>
+  <meta name="description" content="Discover Aurelia &amp; Co. — Swiss-inspired minimalist timepieces and Italian leather &amp; cashmere essentials crafted with quiet architectural precision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <!-- TRACKING SCRIPTS HERE -->
+</head>
+<body>
+  <!-- TRACKING SCRIPTS HERE -->
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Aurelia <span>&amp;</span> Co.</a>
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li>
+            <a href="cart.html" class="nav-link cart-link">
+              Cart <span class="cart-badge" id="cart-count">0</span>
+            </a>
+          </li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Autumn / Winter Atelier</span>
+          <h1 class="hero-title">Quiet Precision in <em>Gold &amp; Form</em></h1>
+          <p class="hero-subtitle">
+            Architectural timepieces and supple Italian outerwear designed for enduring restraint. Every piece is crafted in small batches between Geneva and Milan.
+          </p>
+          <div class="hero-actions">
+            <a href="shop.html" id="cta-shop-now" class="btn btn-primary">Explore the Collection</a>
+            <a href="contact.html" class="btn btn-outline">Private Styling</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/hero-banner.jpg" alt="Aurelia & Co. minimalist gold watch resting on travertine stone beside draped cashmere" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured 3-Product Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Curated Signatures</span>
+            <h2 class="section-title">Featured Editions</h2>
+          </div>
+          <a href="shop.html" class="section-link">View All 6 Pieces</a>
+        </div>
+
+        <div class="product-grid">
+          <!-- Featured Watch 1 -->
+          <article class="product-card">
+            <a href="product.html?id=1" class="product-image-wrap">
+              <span class="product-category-tag">Watches</span>
+              <img src="images/watch-lumiere.jpg" alt="Lumière 38mm Champagne minimalist gold watch" />
+            </a>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product.html?id=1">Lumière 38mm Champagne</a></h3>
+              <p class="product-subtitle">Brushed 18k champagne gold PVD case, ivory sunray dial</p>
+              <p class="product-price">₹48,500</p>
+              <div class="product-actions">
+                <a href="product.html?id=1" class="btn btn-outline btn-sm">View Details</a>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm btn-add-to-cart"
+                  data-product-id="1"
+                  data-product-name="Lumière 38mm Champagne"
+                  data-price="48500"
+                  data-image="images/watch-lumiere.jpg"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Watch 2 -->
+          <article class="product-card">
+            <a href="product.html?id=2" class="product-image-wrap">
+              <span class="product-category-tag">Watches</span>
+              <img src="images/watch-chronos.jpg" alt="Chronos Noir Automatic charcoal dial watch" />
+            </a>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product.html?id=2">Chronos Noir Automatic</a></h3>
+              <p class="product-subtitle">316L brushed steel case, matte charcoal dial with gold indices</p>
+              <p class="product-price">₹64,000</p>
+              <div class="product-actions">
+                <a href="product.html?id=2" class="btn btn-outline btn-sm">View Details</a>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm btn-add-to-cart"
+                  data-product-id="2"
+                  data-product-name="Chronos Noir Automatic"
+                  data-price="64000"
+                  data-image="images/watch-chronos.jpg"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Apparel 1 (Leather Jacket) -->
+          <article class="product-card">
+            <a href="product.html?id=3" class="product-image-wrap">
+              <span class="product-category-tag">Apparel</span>
+              <img src="images/apparel-jacket.jpg" alt="Atelier Lambskin Jacket in dark espresso leather" />
+            </a>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product.html?id=3">Atelier Lambskin Jacket</a></h3>
+              <p class="product-subtitle">Supple Italian lambskin in dark espresso, tailored lapel</p>
+              <p class="product-price">₹52,000</p>
+              <div class="product-actions">
+                <a href="product.html?id=3" class="btn btn-outline btn-sm">View Details</a>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm btn-add-to-cart"
+                  data-product-id="3"
+                  data-product-name="Atelier Lambskin Jacket"
+                  data-price="52000"
+                  data-image="images/apparel-jacket.jpg"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Pillars -->
+    <section class="editorial-strip">
+      <div class="container pillars-grid">
+        <div class="pillar-item">
+          <span class="eyebrow">01 · Horology</span>
+          <h3>Swiss &amp; Japanese Calibers</h3>
+          <p>Sapphire crystals, anti-reflective coatings, and ultra-slim cases engineered for lifelong daily wear.</p>
+        </div>
+        <div class="pillar-item">
+          <span class="eyebrow">02 · Materiality</span>
+          <h3>Tuscan Leather &amp; Cashmere</h3>
+          <p>Full-grain vegetable-tanned hides and double-faced Mongolian cashmere tailored with minimalist precision.</p>
+        </div>
+        <div class="pillar-item">
+          <span class="eyebrow">03 · Concierge</span>
+          <h3>Complimentary Styling</h3>
+          <p>Private one-on-one consultations at our Mumbai &amp; New Delhi salons, or virtually from anywhere.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Aurelia &amp; Co.</div>
+          <p class="footer-text">
+            A modern luxury house dedicated to architectural horology and timeless ready-to-wear silhouettes.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Collection</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li><a href="contact.html">Styling Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">The Private List</div>
+          <p class="footer-text">Receive private previews of limited timepiece editions and seasonal lookbooks.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input
+              type="email"
+              id="newsletter-email"
+              class="newsletter-input"
+              placeholder="Enter your email address"
+              aria-label="Email address for newsletter"
+              required
+            />
+            <button type="submit" id="btn-newsletter-submit" class="btn btn-gold btn-sm">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" id="newsletter-confirmation" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aurelia &amp; Co. All rights reserved.</span>
+        <span>Geneva · Milan · Mumbai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

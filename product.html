@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | Aurelia &amp; Co.</title>
+  <meta name="description" content="Detailed craftsmanship specifications and configuration for Aurelia &amp; Co. timepieces and ready-to-wear." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <!-- TRACKING SCRIPTS HERE -->
+</head>
+<body>
+  <!-- TRACKING SCRIPTS HERE -->
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Aurelia <span>&amp;</span> Co.</a>
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li>
+            <a href="cart.html" class="nav-link cart-link">
+              Cart <span class="cart-badge" id="cart-count">0</span>
+            </a>
+          </li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> &nbsp;/&nbsp;
+        <a href="shop.html">Shop</a> &nbsp;/&nbsp;
+        <span id="pdp-breadcrumb-name">Edition</span>
+      </nav>
+
+      <section class="pdp-grid" aria-label="Product detail">
+        <div class="pdp-gallery">
+          <img id="pdp-image" src="images/watch-lumiere.jpg" alt="Aurelia & Co. product" />
+        </div>
+
+        <div class="pdp-details">
+          <span class="eyebrow" id="pdp-category">Watches</span>
+          <h1 class="pdp-title" id="pdp-title">Loading Edition...</h1>
+          <p class="pdp-price" id="pdp-price">₹0</p>
+          <p class="pdp-description" id="pdp-description"></p>
+
+          <div class="pdp-option-group">
+            <label class="pdp-option-label" id="pdp-option-label" for="pdp-variant-select">Select Option</label>
+            <div class="variant-pills" id="pdp-variant-pills" role="group" aria-label="Product options"></div>
+            <input type="hidden" id="pdp-variant-select" value="" />
+          </div>
+
+          <div class="pdp-cta-row">
+            <button type="button" id="btn-pdp-add-to-cart" class="btn btn-primary">
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="pdp-specs">
+            <h3>Specifications &amp; Provenance</h3>
+            <ul id="pdp-specs-list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Aurelia &amp; Co.</div>
+          <p class="footer-text">
+            A modern luxury house dedicated to architectural horology and timeless ready-to-wear silhouettes.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Collection</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li><a href="contact.html">Styling Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">The Private List</div>
+          <p class="footer-text">Receive private previews of limited timepiece editions and seasonal lookbooks.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input
+              type="email"
+              id="newsletter-email"
+              class="newsletter-input"
+              placeholder="Enter your email address"
+              aria-label="Email address for newsletter"
+              required
+            />
+            <button type="submit" id="btn-newsletter-submit" class="btn btn-gold btn-sm">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" id="newsletter-confirmation" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aurelia &amp; Co. All rights reserved.</span>
+        <span>Geneva · Milan · Mumbai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const id = Number(params.get('id')) || 1;
+      const products = window.AURELIA_PRODUCTS || [];
+      const product = products.find((p) => p.id === id) || products[0];
+
+      if (!product) return;
+
+      document.title = `${product.name} | Aurelia & Co.`;
+      document.getElementById('pdp-breadcrumb-name').textContent = product.name;
+      document.getElementById('pdp-category').textContent = product.categoryLabel;
+      document.getElementById('pdp-title').textContent = product.name;
+      document.getElementById('pdp-price').textContent = window.formatINR(product.price);
+      document.getElementById('pdp-description').textContent = product.description;
+
+      const imgEl = document.getElementById('pdp-image');
+      imgEl.src = product.image;
+      imgEl.alt = product.name;
+
+      document.getElementById('pdp-option-label').textContent = product.optionLabel || 'Select Option';
+
+      const pillsContainer = document.getElementById('pdp-variant-pills');
+      const hiddenInput = document.getElementById('pdp-variant-select');
+      let selectedVariant = (product.options && product.options[0]) || 'Standard';
+      hiddenInput.value = selectedVariant;
+
+      pillsContainer.innerHTML = (product.options || ['Standard'])
+        .map(
+          (opt, idx) =>
+            `<button type="button" class="variant-pill ${idx === 0 ? 'active' : ''}" data-variant="${opt}">${opt}</button>`
+        )
+        .join('');
+
+      pillsContainer.querySelectorAll('.variant-pill').forEach((pill) => {
+        pill.addEventListener('click', function () {
+          pillsContainer.querySelectorAll('.variant-pill').forEach((p) => p.classList.remove('active'));
+          this.classList.add('active');
+          selectedVariant = this.dataset.variant;
+          hiddenInput.value = selectedVariant;
+        });
+      });
+
+      const specsList = document.getElementById('pdp-specs-list');
+      specsList.innerHTML = (product.specs || [])
+        .map((spec) => `<li>&mdash; ${spec}</li>`)
+        .join('');
+
+      const addBtn = document.getElementById('btn-pdp-add-to-cart');
+      addBtn.dataset.productName = product.name;
+      addBtn.dataset.price = product.price;
+
+      addBtn.addEventListener('click', function () {
+        if (window.AureliaCart) {
+          window.AureliaCart.addToCart(product, selectedVariant, 1);
+        }
+      });
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'view_item',
+        ecommerce: {
+          currency: 'INR',
+          value: product.price,
+          items: [
+            {
+              item_id: String(product.id),
+              item_name: product.name,
+              item_category: product.categoryLabel,
+              price: product.price
+            }
+          ]
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

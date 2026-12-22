@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Collection | Aurelia &amp; Co.</title>
+  <meta name="description" content="Explore the complete Aurelia &amp; Co. catalog of minimalist luxury watches, Italian leather outerwear, and cashmere essentials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <!-- TRACKING SCRIPTS HERE -->
+</head>
+<body>
+  <!-- TRACKING SCRIPTS HERE -->
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Aurelia <span>&amp;</span> Co.</a>
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li>
+            <a href="cart.html" class="nav-link cart-link">
+              Cart <span class="cart-badge" id="cart-count">0</span>
+            </a>
+          </li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">The Complete Archive</span>
+        <h1>Watches &amp; Ready-to-Wear</h1>
+        <p>Six signature pieces balancing Swiss-inspired horology with Italian leather and Grade-A cashmere.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-buttons" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-btn active" data-category="all" id="filter-all">All</button>
+            <button type="button" class="filter-btn" data-category="watches" id="filter-watches">Watches</button>
+            <button type="button" class="filter-btn" data-category="apparel" id="filter-apparel">Apparel</button>
+          </div>
+          <span class="catalog-count" id="catalog-count">Showing 6 pieces</span>
+        </div>
+
+        <div class="product-grid" id="shop-product-grid">
+          <!-- Populated dynamically from js/products.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Aurelia &amp; Co.</div>
+          <p class="footer-text">
+            A modern luxury house dedicated to architectural horology and timeless ready-to-wear silhouettes.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Collection</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li><a href="contact.html">Styling Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">The Private List</div>
+          <p class="footer-text">Receive private previews of limited timepiece editions and seasonal lookbooks.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input
+              type="email"
+              id="newsletter-email"
+              class="newsletter-input"
+              placeholder="Enter your email address"
+              aria-label="Email address for newsletter"
+              required
+            />
+            <button type="submit" id="btn-newsletter-submit" class="btn btn-gold btn-sm">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" id="newsletter-confirmation" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aurelia &amp; Co. All rights reserved.</span>
+        <span>Geneva · Milan · Mumbai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('shop-product-grid');
+      const countEl = document.getElementById('catalog-count');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const products = window.AURELIA_PRODUCTS || [];
+
+      function renderCatalog(category) {
+        const filtered =
+          category === 'all'
+            ? products
+            : products.filter((p) => p.category === category);
+
+        countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'piece' : 'pieces'}`;
+
+        grid.innerHTML = filtered
+          .map(
+            (product) => `
+          <article class="product-card" data-category="${product.category}">
+            <a href="product.html?id=${product.id}" class="product-image-wrap">
+              <span class="product-category-tag">${product.categoryLabel}</span>
+              <img src="${product.image}" alt="${product.name}" />
+            </a>
+            <div class="product-info">
+              <h2 class="product-title"><a href="product.html?id=${product.id}">${product.name}</a></h2>
+              <p class="product-subtitle">${product.subtitle}</p>
+              <p class="product-price">${window.formatINR(product.price)}</p>
+              <div class="product-actions">
+                <a href="product.html?id=${product.id}" class="btn btn-outline btn-sm">View Details</a>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm btn-add-to-cart"
+                  data-product-id="${product.id}"
+                  data-product-name="${product.name}"
+                  data-price="${product.price}"
+                  data-image="${product.image}"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        if (window.AureliaCart) {
+          window.AureliaCart.bindQuickAddButtons(grid);
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          this.classList.add('active');
+          renderCatalog(this.dataset.category);
+        });
+      });
+
+      renderCatalog('all');
+    })();
+  </script>
+</body>
+</html>
